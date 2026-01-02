@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="ku" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#4F46E5">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+     <link rel="manifest" href="manifest.json">
+    <link rel="apple-touch-icon" href="icon-192.png">
+    <title>پرسیارە وەزارییەکان</title>
+    <link rel="stylesheet" href="mobile-style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="dark-mode">
+    
+    <!-- App Container -->
+    <div class="app-container">
+    
+    <!-- Splash Screen -->
+    <div class="splash-screen" id="splash-screen">
+        <div class="splash-content">
+            <div class="splash-logo">
+                <!-- <i class="fas fa-graduation-cap"></i> -->
+                 <img src="./logo (1).png" width="100" height="100" alt="">
+            </div>
+            <h1 class="splash-title">پرسیارە وەزارییەکان</h1>
+            <p class="splash-subtitle">بۆ خوێندکارانی کوردستان</p>
+            <div class="splash-loader">
+                <div class="loader-dot"></div>
+                <div class="loader-dot"></div>
+                <div class="loader-dot"></div>
+            </div>
+        </div>
+    </div>
+    
+        
+        <!-- Top Bar -->
+<header class="top-bar">
+    <h1 class="app-title" style="text-align: center; width: 100%;">پرسیارە وەزارییەکان</h1>
+</header>
+
+        <!-- Overlay -->
+        <div class="overlay" id="overlay"></div>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            
+            <!-- PDF Screen -->
+            <div class="screen" id="pdf-screen">
+                <!-- Filter Chips - Custom Dropdown -->
+
+                <div class="filter-chips">
+    <!-- فلتەری ساڵ -->
+    <div class="custom-select" id="year-filter">
+        <div class="select-trigger">
+            <span class="select-text">هەموو ساڵەکان</span>
+            <i class="fas fa-chevron-down"></i>
+        </div>
+        <div class="select-options">
+            <div class="select-option active" data-value="">هەموو ساڵەکان</div>
+            <div class="select-option" data-value="2024">٢٠٢٤</div>
+            <div class="select-option" data-value="2023">٢٠٢٣</div>
+            <div class="select-option" data-value="2022">٢٠٢٢</div>
+        </div>
+    </div>
+    
+    <!-- فلتەری خول -->
+    <div class="custom-select" id="term-filter">
+        <div class="select-trigger">
+            <span class="select-text">هەموو خولەکان</span>
+            <i class="fas fa-chevron-down"></i>
+        </div>
+        <div class="select-options">
+            <div class="select-option active" data-value="">هەموو خولەکان</div>
+            <div class="select-option" data-value="یەکەم">یەکەم</div>
+            <div class="select-option" data-value="دووەم">دووەم</div>
+            <div class="select-option" data-value="بەرایی">بەرایی</div>
+        </div>
+    </div>
+
+    <!-- فلتەری وانە (زیادکراو) -->
+    <div class="custom-select" id="subject-filter">
+        <div class="select-trigger">
+            <span class="select-text">هەموو وانەکان</span>
+            <i class="fas fa-chevron-down"></i>
+        </div>
+        <div class="select-options">
+            <div class="select-option active" data-value="">هەموو وانەکان</div>
+            <div class="select-option" data-value="کوردی">کوردی</div>
+            <div class="select-option" data-value="عەرەبی">عەرەبی</div>
+            <div class="select-option" data-value="ئینگلیزی">ئینگلیزی</div>
+            <div class="select-option" data-value="بیرکاری">بیرکاری</div>
+            <div class="select-option" data-value="زیندەزانی">زیندەزانی</div>
+            <div class="select-option" data-value="فیزیا">فیزیا</div>
+            <div class="select-option" data-value="کیمیا">کیمیا</div>
+        </div>
+    </div>
+</div>
+
+
+                <div class="cards-container" id="pdf-cards"></div>
+            </div>
+
+            <!-- Quiz Screen -->
+<div class="screen" id="quiz-screen">
+    
+    <!-- بەشی ١: دیاریکردنی وانە و ساڵ (سەرەتای کوێز) -->
+    <div id="quiz-setup-container" class="quiz-setup-container">
+        <div class="setup-icon">
+            <i class="fas fa-clipboard-question"></i>
+        </div>
+        <h3>دیاریکردنی کوێز</h3>
+        <p>تکایە وانە و ساڵ دیاری بکە بۆ دەستپێکردن</p>
+        
+        <div class="quiz-filters">
+            <!-- فلتەری وانە -->
+            <div class="custom-select" id="quiz-subject-select">
+                <div class="select-trigger">
+                    <i class="fas fa-book"></i>
+                    <span class="select-text">هەموو وانەکان</span>
+                    <i class="fas fa-chevron-down select-arrow"></i>
+                </div>
+                <div class="select-options">
+                    <div class="select-option active" data-value="">هەموو وانەکان</div>
+                    <div class="select-option" data-value="بیرکاری">بیرکاری</div>
+                    <div class="select-option" data-value="فیزیا">فیزیا</div>
+                    <div class="select-option" data-value="کیمیا">کیمیا</div>
+                    <div class="select-option" data-value="زیندەزانی">زیندەزانی</div>
+                    <div class="select-option" data-value="کوردی">کوردی</div>
+                    <div class="select-option" data-value="عەرەبی">عەرەبی</div>
+                    <div class="select-option" data-value="ئینگلیزی">ئینگلیزی</div>
+                </div>
+            </div>
+
+            <!-- فلتەری ساڵ -->
+            <div class="custom-select" id="quiz-year-select">
+                <div class="select-trigger">
+                    <i class="fas fa-calendar-alt"></i>
+                    <span class="select-text">هەموو ساڵەکان</span>
+                    <i class="fas fa-chevron-down select-arrow"></i>
+                </div>
+                <div class="select-options">
+                    <div class="select-option active" data-value="">هەموو ساڵەکان</div>
+                    <div class="select-option" data-value="2024">٢٠٢٤</div>
+                    <div class="select-option" data-value="2023">٢٠٢٣</div>
+                    <div class="select-option" data-value="2022">٢٠٢٢</div>
+                    <div class="select-option" data-value="2021">٢٠٢١</div>
+                </div>
+            </div>
+        </div>
+
+        <button id="start-quiz-btn" class="start-quiz-btn">
+    دەستپێکردنی کوێز
+    <i class="fas fa-arrow-left"></i>
+</button>
+
+    </div>
+
+    <!-- بەشی ٢: پرسیارەکان (کاتی کوێز) -->
+    <div id="quiz-active-container" style="display: none;">
+        <div class="progress-container">
+            <div class="progress-bar">
+                <div class="progress-fill" id="progress-fill"></div>
+            </div>
+            <div class="progress-text" id="progress-text">٠/١٠</div>
+        </div>
+        
+        <div class="question-container" id="question-container"></div>
+        
+        <!-- شوێنی ڕوونکردنەوە -->
+        <div id="explanation-box" class="explanation-box" style="display: none;">
+            <div class="explanation-title">
+                <i class="fas fa-lightbulb"></i>
+                ڕوونکردنەوە
+            </div>
+            <p id="explanation-text"></p>
+        </div>
+
+        <div class="action-buttons">
+            <!-- دوگمەی وەڵامی ڕاست لابرا -->
+            <button class="action-btn primary" id="next-question-btn">
+                دواتر <i class="fas fa-arrow-left"></i>
+            </button>
+        </div>
+    </div>
+</div>
+
+
+            <!-- Stats Screen -->
+            <div class="screen" id="stats-screen">
+                <div class="stats-container">
+                    <div class="stat-card correct">
+                        <i class="fas fa-check-circle"></i>
+                        <h2 id="correct-stat">٠</h2>
+                        <p>وەڵامی ڕاست</p>
+                    </div>
+                    <div class="stat-card wrong">
+                        <i class="fas fa-times-circle"></i>
+                        <h2 id="wrong-stat">٠</h2>
+                        <p>وەڵامی هەڵە</p>
+                    </div>
+                    <div class="stat-card total">
+                        <i class="fas fa-list-check"></i>
+                        <h2 id="total-stat">٠</h2>
+                        <p>کۆی گشتی</p>
+                    </div>
+                </div>
+                <button class="reset-btn" id="reset-btn">
+                    <i class="fas fa-rotate-right"></i> دەستپێکردنەوە
+                </button>
+            </div>
+
+            <!-- Intro Screen -->
+<div id="intro-screen" class="screen active">
+    <div class="stat-card" style="margin-bottom: 20px;">
+        <i class="fas fa-info-circle" style="color: var(--primary);"></i>
+        <h2>پێشەکی</h2>
+        <p>
+           <strong> بسم الله الرحمن الرحیم </strong><br>
+
+سڵاوتان لێبێت خوێندکارانی ئەزیز و خۆشەویست من <strong>( محمد احمد )</strong> خوێندکار لە کۆلێژی پەرستاری ، پلانم دانا بە دروستکردنی ئەم وێبسایتە بۆ خوێندکاران لەگەڵ هاوڕێی ئەزیز و خۆشەویستم کاک <strong>( دارا عبدالرحمن )</strong> گەشەپێدەر و شارەزای کۆمپیوتەر یارمەتی دام بە دروست کردنی بۆئەوەی <strong>ئەسیلەی وزاری</strong> و <strong>کۆمەڵێک پرسیاری گرنگ</strong> بۆ خوێندکاران هەمووی بە کۆکراوەیی دەست بکەوێت چونکە کاتێک خۆمان خوێندکاری پۆلی 12 بووین نەماندەتوانی گشت ئەسیلەکان بە کۆکراوەیی بدۆزینەوە تۆزێ ماندووی دەکردین ، بۆیە ان شاء الله سوودی بۆتان دەبێت و نمرەی بەرزی لەسەر دێنن ، بەهیوای سەرکەوتن و لەدوعای بەخێری خۆتان بێ بەشمان مەکەن.</p>
+    </div>
+    
+    <div class="setting-card">
+        <div class="setting-title">
+            <i class="fas fa-lightbulb"></i>
+            چۆن سوود لەم ئەپە وەربگرم؟
+        </div>
+        <div style="color: var(--text-secondary); line-height: 1.8; font-size: 0.95rem;">
+            <p style="margin-bottom: 10px;">١. سەرەتا دەتوانیت لە بەشی <strong>پرسیارەکان</strong> هەموو پرسیارە وزارییەکانی ساڵانی پێشوو بەپێی وانە و ساڵ ببینیت.</p>
+            <p style="margin-bottom: 10px;">٢. لە بەشی <strong>کویز</strong> خۆت تاقی بکەرەوە بۆ ئەوەی ئاستی زانستی خۆت بزانیت.</p>
+            <p>٣. دەتوانیت لە <strong>ڕێکخستنەکان</strong> شێوازی ئەپەکە بگۆڕیت (دۆخی تاریک، ڕەنگەکان، ژمارەی پرسیارەکان).</p>
+        </div>
+    </div>
+
+    <div class="setting-card" style="margin-top: 16px;">
+        <div class="setting-title" style="color: var(--secondary);">
+            <i class="fas fa-star"></i>
+            تایبەتمەندییەکان
+        </div>
+        <ul style="list-style: none; color: var(--text-secondary); font-size: 0.95rem; padding-right: 10px;">
+            <li style="margin-bottom: 8px;"><i class="fas fa-check" style="color: var(--secondary); margin-left: 8px;"></i> فلتەرکردنی زیرەک</li>
+            <li><i class="fas fa-check" style="color: var(--secondary); margin-left: 8px;"></i> شیکاری ئەنجامەکان</li>
+        </ul>
+    </div>
+</div>
+
+
+            <!-- Settings Screen -->
+            <div class="screen" id="settings-screen">
+                <div class="settings-container">
+                    
+                    <!-- Dark Mode -->
+                    <div class="setting-card">
+                        <div class="setting-header">
+                            <div>
+                                <i class="fas fa-moon"></i>
+                                <span>دۆخی تاریک</span>
+                            </div>
+                            <label class="toggle">
+                                <input type="checkbox" id="dark-mode-toggle">
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Sound Effects -->
+                    <div class="setting-card">
+                        <div class="setting-header">
+                            <div>
+                                <i class="fas fa-volume-high"></i>
+                                <span>دەنگی ئاگادارکردنەوە</span>
+                            </div>
+                            <label class="toggle">
+                                <input type="checkbox" id="sound-toggle" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Theme Color -->
+                    <div class="setting-card">
+                        <div class="setting-title">
+                            <i class="fas fa-palette"></i>
+                            <span>ڕەنگی سەرەکی</span>
+                        </div>
+                        <div class="color-options">
+                            <button class="color-btn active" data-color="#4F46E5" style="background: #4F46E5;"></button>
+                            <button class="color-btn" data-color="#10B981" style="background: #10B981;"></button>
+                            <button class="color-btn" data-color="#EF4444" style="background: #EF4444;"></button>
+                            <button class="color-btn" data-color="#F59E0B" style="background: #F59E0B;"></button>
+                            <button class="color-btn" data-color="#8B5CF6" style="background: #8B5CF6;"></button>
+                            <button class="color-btn" data-color="#EC4899" style="background: #EC4899;"></button>
+                        </div>
+                    </div>
+
+                    <!-- Quiz Settings - Custom Dropdown -->
+<div class="setting-card">
+    <div class="setting-title">
+        <i class="fas fa-sliders"></i>
+        <span>ڕێکخستنی کـویـز</span>
+    </div>
+    <div class="quiz-settings">
+        
+        <!-- Questions Count -->
+        <div class="quiz-setting-item">
+            <label>
+                <i class="fas fa-list-ol"></i>
+                ژمارەی پرسیار
+            </label>
+            <div class="custom-select-setting" id="questions-count-select">
+                <div class="select-trigger-setting">
+                    <span class="select-value">١٠ پرسیار</span>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="select-options-setting">
+                    <div class="option-setting" data-value="5">
+                        <i class="fas fa-check-circle"></i>
+                        <span>٥ پرسیار</span>
+                    </div>
+                    <div class="option-setting active" data-value="10">
+                        <i class="fas fa-check-circle"></i>
+                        <span>١٠ پرسیار</span>
+                    </div>
+                    <div class="option-setting" data-value="20">
+                        <i class="fas fa-check-circle"></i>
+                        <span>٢٠ پرسیار</span>
+                    </div>
+                    <div class="option-setting" data-value="all">
+                        <i class="fas fa-check-circle"></i>
+                        <span>هەموو پرسیارەکان</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Auto Next Time -->
+        <div class="quiz-setting-item">
+            <label>
+                <i class="fas fa-clock"></i>
+                کاتی چوونە پرسیاری داهاتوو
+            </label>
+            <div class="custom-select-setting" id="auto-next-select">
+                <div class="select-trigger-setting">
+                    <span class="select-value">١.٥ چرکە</span>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="select-options-setting">
+                    <div class="option-setting" data-value="1000">
+                        <i class="fas fa-check-circle"></i>
+                        <span>١ چرکە</span>
+                    </div>
+                    <div class="option-setting active" data-value="1500">
+                        <i class="fas fa-check-circle"></i>
+                        <span>١.٥ چرکە</span>
+                    </div>
+                    <div class="option-setting" data-value="2000">
+                        <i class="fas fa-check-circle"></i>
+                        <span>٢ چرکە</span>
+                    </div>
+                    <div class="option-setting" data-value="3000">
+                        <i class="fas fa-check-circle"></i>
+                        <span>٣ چرکە</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+                    <!-- Clear Data -->
+                    <!-- <div class="setting-card">
+                        <div class="setting-title danger">
+                            <i class="fas fa-trash"></i>
+                            <span>سڕینەوەی داتا</span>
+                        </div>
+                        <button class="danger-btn" id="clear-data-btn">
+                            <i class="fas fa-warning"></i> <span style="font-family: UniSIRWAN Qabas">سڕینەوەی هەموو داتاکان</span>
+                        </button>
+                    </div> -->
+
+                    <!-- About -->
+                    <div class="setting-card about-card">
+                        <div class="about-content">
+                            <i class="fas fa-graduation-cap about-icon"></i>
+                            <h3>پرسیارە وەزارییەکانی دوانزە</h3>
+                            <p class="version">وێرژن 1.0.0</p>
+                            <p class="description">دروستکراوە بە 💚 بۆ خوێندکارانی کوردستان</p>
+                            <div class="social-links">
+                                <a href="#" class="social-btn"><i class="fab fa-facebook"></i></a>
+                                <a href="#" class="social-btn"><i class="fab fa-instagram"></i></a>
+                                <a href="#" class="social-btn"><i class="fab fa-telegram"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Bottom Navigation -->
+        <nav class="bottom-nav">
+            <button class="nav-item active" data-screen="intro">
+                <i class="fas fa-info-circle"></i>
+                <span style="font-family: UniSIRWAN Qabas">پێشەکی</span>
+            </button>
+            <button class="nav-item" data-screen="pdf">
+                <i class="fas fa-file-pdf"></i>
+                <span style="font-family: UniSIRWAN Qabas">وەزارییەکان</span>
+            </button>
+            <button class="nav-item" data-screen="quiz">
+                <i class="fa-solid fa-question"></i>
+                <span style="font-family: UniSIRWAN Qabas">کـویـز</span>
+            </button>
+            <button class="nav-item" data-screen="settings">
+                <i class="fas fa-cog"></i>
+                <span style="font-family: UniSIRWAN Qabas">ڕێکخستن</span>
+            </button>
+        </nav>
+
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+    <script src="data.js"></script>
+    <script src="quiz.js"></script>
+    <script src="mobile-app.js"></script>
+</body>
+</html>
